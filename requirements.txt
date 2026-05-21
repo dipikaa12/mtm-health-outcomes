@@ -1,0 +1,11 @@
+langchain
+langchain-community
+langchain-openai
+langchain-anthropic
+pinecone
+openai
+anthropic
+python-dotenv
+pypdf
+tiktoken
+streamlit
