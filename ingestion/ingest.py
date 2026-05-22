@@ -24,7 +24,9 @@ DOC_METADATA = {
         "outcome_domains": "biometric,dietary,hospitalization",
         "evidence_strength": "strong",
         "geography": "MA",
-        "year": "2022"
+        "year": "2022",
+        "title":"The impact of medically tailored meals and nutrition therapy on biometric and dietary outcomes among food insecure patients with congestive heart failure: a matched cohort study",
+        "author":"Lauren Belak, Caroline Owens, Margaret Smith, Eric Calloway, Laura Samnadda, Heartley Egwuogu and Stacie Schmidt"
     },
     "Association_Between_Receipt_of_a_Medically_Tailore.pdf": {
         "doc_id": "DOC002",
@@ -34,7 +36,9 @@ DOC_METADATA = {
         "outcome_domains": "hospitalization,SNF_admissions,cost",
         "evidence_strength": "strong",
         "geography": "MA",
-        "year": "2019"
+        "year": "2019",
+        "title":"Association Between Receipt of a Medically Tailored Meal Program and Health Care Use",
+        "author":"Seth A. Berkowitz, MD, MPH; Jean Terranova, JD; Liisa Randall, PhD; Kevin Cranston, MDiv; David B.Waters, MA; John Hsu, MD, MBA, MSCE"
     },
     "FIMC-Tufts-FollowUpCMS-CMMI-Final.pdf": {
         "doc_id": "DOC003",
@@ -44,7 +48,9 @@ DOC_METADATA = {
         "outcome_domains": "cost,hospitalization,implementation",
         "evidence_strength": "moderate",
         "geography": "national",
-        "year": "2024"
+        "year": "2024",
+        "title":"Implementation Considerations for Medically Tailored Meals",
+        "author":"Food Is Medicine Coalition (FIMC) and the Tufts Friedman School for Nutrition Science and Policy"
     },
     "hager_2022_oi_221048_1668446022.19737.pdf": {
         "doc_id": "DOC004",
@@ -54,7 +60,9 @@ DOC_METADATA = {
         "outcome_domains": "hospitalization,cost,cost_effectiveness",
         "evidence_strength": "moderate",
         "geography": "national",
-        "year": "2022"
+        "year": "2022",
+        "title":"Association of National Expansion of Insurance Coverage of Medically Tailored Meals With Estimated Hospitalizations and Health Care Expenditures in the US",
+        "author":"Kurt Hager, MS; Frederick P. Cudhea, PhD; John B.Wong, MD; Seth A. Berkowitz, MD, MPH; Sarah Downer, JD; Brianna N. Lauren, BS; Dariush Mozaffarian, MD, DrPH"
     },
     "hunger-health-impact-poverty-food-insecurity-health-well-being.pdf": {
         "doc_id": "DOC005",
@@ -64,7 +72,9 @@ DOC_METADATA = {
         "outcome_domains": "SDOH,nutrition,chronic_disease",
         "evidence_strength": "weak_to_moderate",
         "geography": "national",
-        "year": "2023"
+        "year": "2023",
+        "title":"The Impact of Poverty, Food Insecurity, and Poor Nutrition on Health and Well-Being",
+        "author":"Heather Hartline-Grafton, Dr.PH., R.D."
     },
     "nihms-1911064.pdf": {
         "doc_id": "DOC006",
@@ -74,7 +84,9 @@ DOC_METADATA = {
         "outcome_domains": "cardiometabolic_risk,food_security,diet_quality,HbA1c",
         "evidence_strength": "moderate",
         "geography": "national",
-        "year": "2023"
+        "year": "2023",
+        "title":"The Impact of Produce Prescriptions on Diet, Food Security and Cardiometabolic Health Outcomes: A Multi-Site Evaluation of Nine Produce Prescription Programs in the U.S.",
+        "author":"Kurt Hager, PhD, MS, Mengxi Du, MS MPH, Zhongyu Li, MSPH, Dariush Mozaffarian, MD DrPH, Kenneth Chui, PhD, Peilin Shi, PhD, Brent Ling, MSPH, Sean B. Cash, PhD, Sara C. Folta, PhD, Fang Fang Zhang, MD PhD"
     }
 }
 
@@ -127,7 +139,7 @@ def embed_and_store(chunks):
         batch = chunks[i:i + batch_size]
         
         texts = [chunk.page_content for chunk in batch]
-        metadatas = [chunk.metadata for chunk in batch]
+        metadatas = [{**chunk.metadata, "text": chunk.page_content} for chunk in batch]
         ids = [chunk.metadata["chunk_id"] for chunk in batch]
         
         print(f"Embedding and storing batch {i//batch_size + 1} of {(total//batch_size) + 1}...")
